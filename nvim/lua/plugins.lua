@@ -235,4 +235,12 @@ return {
 		lazy = false,
 		opts = {},
 	},
+
+	{
+		dir = vim.fn.stdpath("config") .. "/lua/visual_counter",
+		name = "visual-counter",
+		config = function()
+			require("visual_counter").setup()
+		end,
+	},
 }

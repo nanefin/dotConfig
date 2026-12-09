@@ -1,8 +1,10 @@
 -- C:\Users\{users}\AppData\Local\nvim\init.lua
 
 -- --- 起動時 / ディレクトリ設定 ---
--- vim.api.nvim_set_current_dir("E:/forge")
--- vim.api.nvim_set_current_dir("/Users/{user}/forge")
+local ok, local_cfg = pcall(require, "local")
+if ok and local_cfg.forge_dir and vim.fn.isdirectory(local_cfg.forge_dir) == 1 then
+	vim.api.nvim_set_current_dir(local_cfg.forge_dir)
+end
 
 -- --- グローバル変数設定 ---
 vim.g.mapleader = " " -- <leader> キーをスペースに設定
@@ -46,7 +48,14 @@ vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.foldlevel = 99
 vim.opt.foldlevelstart = 99
 
+-- --- ステータスライン ---
+-- 文字数表示
+vim.o.statusline = '%f %m%=%{get(w:, "visual_chars_text", "")} %l:%c'
+
 -- --- キーバインド ---
+-- init.luaを開く
+vim.keymap.set("n", "<leader>rc", "<cmd>edit $MYVIMRC<cr>", { desc = "Open MYVIMRC" })
+
 -- インサート・ビジュアルモードでのエスケープ
 vim.keymap.set({ "i", "v" }, "fj", "<Esc>", { silent = true, noremap = true })
 

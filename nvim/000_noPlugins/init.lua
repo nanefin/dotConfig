@@ -40,7 +40,14 @@ vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.foldlevel = 99
 vim.opt.foldlevelstart = 99
 
+-- ステータスライン
+-- 文字数表示
+vim.o.statusline = '%f %m%=%{get(w:, "visual_chars_text", "")} %l:%c'
+
 -- キーマップ
+-- init.luaを開く
+vim.keymap.set("n", "<leader>rc", "<cmd>edit $MYVIMRC<cr>", { desc = "Open MYVIMRC" })
+
 -- インサート・ビジュアルモードでのエスケープ (fj)
 vim.keymap.set({ "i", "v" }, "fj", "<Esc>", { silent = true })
 
@@ -59,8 +66,8 @@ vim.keymap.set("n", "<leader>gg", "<cmd>tab ter cd %:p:h && gitui<CR>", {
 })
 
 -- インサートモードでのVim標準補完（Ctrl+n / Ctrl+p）を完全に無効化する
-vim.keymap.set('i', '<C-n>', '<Nop>', { noremap = true, silent = true })
-vim.keymap.set('i', '<C-p>', '<Nop>', { noremap = true, silent = true })
+vim.keymap.set("i", "<C-n>", "<Nop>", { noremap = true, silent = true })
+vim.keymap.set("i", "<C-p>", "<Nop>", { noremap = true, silent = true })
 
 -- スペルチェックの切り替え (<leader>sc)
 vim.keymap.set("n", "<leader>sc", function()
@@ -96,12 +103,12 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- nvimでnetrwを起動
 vim.api.nvim_create_autocmd("VimEnter", {
-  callback = function()
-    -- 引数なしでNeovimを単体起動したときだけ実行
-    if vim.fn.argc() == 0 then
-      vim.cmd("Explore")
-    end
-  end,
+	callback = function()
+		-- 引数なしでNeovimを単体起動したときだけ実行
+		if vim.fn.argc() == 0 then
+			vim.cmd("Explore")
+		end
+	end,
 })
 
 -- Markdownファイル用のHTMLコメントハイライト設定
